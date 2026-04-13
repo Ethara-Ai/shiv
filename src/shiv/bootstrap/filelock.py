@@ -21,29 +21,12 @@ OPEN_MODE = os.O_RDWR | os.O_CREAT | os.O_TRUNC
 
 def acquire_win(lock_file):  # pragma: no cover
     """Acquire a lock file on windows."""
-    try:
-        fd = os.open(lock_file, OPEN_MODE)
-    except OSError:
-        pass
-    else:
-        try:
-            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
-        except (IOError, OSError):
-            os.close(fd)
-        else:
-            return fd
+    pass
 
 
 def acquire_nix(lock_file):  # pragma: no cover
     """Acquire a lock file on linux or osx."""
-    fd = os.open(lock_file, OPEN_MODE)
-
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except (IOError, OSError):
-        os.close(fd)
-    else:
-        return fd
+    pass
 
 
 class FileLock:
@@ -59,7 +42,7 @@ class FileLock:
     @property
     def is_locked(self):
         """This property signals if we are holding the lock."""
-        return self.lock_file_fd is not None
+        pass
 
     def __enter__(self, poll_intervall=0.01):
 

@@ -8,9 +8,7 @@ from typing import Any, Dict, Optional
 
 
 def str_bool(v) -> bool:
-    if not isinstance(v, bool):
-        return str(v).lower() in ("yes", "true", "t", "1")
-    return v
+    pass
 
 
 class Environment:
@@ -71,32 +69,31 @@ class Environment:
 
     @property
     def entry_point(self) -> Optional[str]:
-        return os.environ.get(self.ENTRY_POINT, os.environ.get(self.MODULE, self._entry_point))
+        pass
 
     @property
     def script(self) -> Optional[str]:
-        return os.environ.get(self.CONSOLE_SCRIPT, self._script)
+        pass
 
     @property
     def interpreter(self) -> Optional[str]:
-        return os.environ.get(self.INTERPRETER, None)
+        pass
 
     @property
     def root(self) -> Optional[str]:
-        root = os.environ.get(self.ROOT, self._root)
-        return root
+        pass
 
     @property
     def force_extract(self) -> bool:
-        return str_bool(os.environ.get(self.FORCE_EXTRACT, self.always_write_cache))
+        pass
 
     @property
     def compile_pyc(self) -> bool:
-        return str_bool(os.environ.get(self.COMPILE_PYC, self._compile_pyc))
+        pass
 
     @property
     def extend_pythonpath(self) -> Optional[bool]:
-        return str_bool(os.environ.get(self.EXTEND_PYTHONPATH, self._extend_pythonpath))
+        pass
 
     @property
     def prepend_pythonpath(self) -> Optional[str]:
@@ -105,7 +102,4 @@ class Environment:
 
     @property
     def compile_workers(self) -> int:
-        try:
-            return int(os.environ.get(self.COMPILE_WORKERS, 0))
-        except ValueError:
-            return 0
+        pass
